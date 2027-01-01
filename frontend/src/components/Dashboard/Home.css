@@ -1,0 +1,700 @@
+
+/* =========================================
+   STOCKPILOT - DASHBOARD ROOT
+========================================= */
+
+.dashboard-app {
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e8edf4;
+  --surface: #ffffff;
+  --green: #16a34a;
+  --red: #ea580c;
+
+  width: 100%;
+  min-width: 320px;
+  height: 100vh;
+  min-height: 100vh;
+  overflow: hidden;
+
+  font-family: Inter, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  color: var(--text);
+  background: #f5f7fb;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+.dashboard-app,
+.dashboard-app * {
+  box-sizing: border-box;
+}
+
+
+/* =========================================
+   DASHBOARD CSS SCOPE
+========================================= */
+
+@scope (.dashboard-app) {
+
+/* =========================================
+   TOP NAVBAR
+========================================= */
+
+.topbar-container {
+  height: 76px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 28px;
+  position: relative;
+  z-index: 100;
+}
+
+.indices-container {
+  padding-top: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  height: 100%;
+}
+
+.nifty,
+.sensex {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.index {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+}
+
+.index-points {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--green);
+}
+
+.percent {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+
+/* =========================================
+   MENU / NAVIGATION
+========================================= */
+
+.menu-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  height: 100%;
+  padding-left: 35px;
+}
+
+.menu-container img {
+  width: 115px;
+  height: auto;
+  object-fit: contain;
+}
+
+.menus {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.menus ul {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.menus li {
+  display: inline-flex;
+}
+
+.menu {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #64748b;
+  transition: color 0.2s ease;
+}
+
+.menu:hover,
+.menu.selected {
+  color: var(--primary);
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 20px;
+  border-left: 1px solid var(--border);
+}
+
+.profile .avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eaf0ff;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.profile .username {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+}
+
+
+/* =========================================
+   DASHBOARD LAYOUT
+========================================= */
+
+.dashboard-container {
+  display: flex;
+  height: calc(100vh - 76px);
+  width: 100%;
+  overflow: hidden;
+  align-items: stretch;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  padding: 34px 38px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+
+/* =========================================
+   WATCHLIST SIDEBAR
+========================================= */
+
+.watchlist-container {
+  flex: 0 0 350px;
+  width: 300px;
+  height: 100%;
+  min-height: 0;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  padding: 20px 12px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.watchlist-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.watchlist-heading h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--text);
+}
+
+.watchlist-count {
+  font-size: 11px;
+  color: var(--muted);
+  background: #f1f5f9;
+  padding: 5px 8px;
+  border-radius: 20px;
+}
+
+.watchlist-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.watchlist-table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+.watchlist-table th {
+  padding: 12px 5px;
+  text-align: right;
+  color: #94a3b8;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--border);
+}
+
+.watchlist-table th:first-child,
+.watchlist-table td:first-child {
+  text-align: left;
+}
+
+.watchlist-table td {
+  padding: 13px 5px;
+  text-align: right;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text);
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.watchlist-table tbody tr:hover {
+  background: #f8faff;
+}
+
+.profit {
+  color: #16a34a !important;
+}
+
+.loss {
+  color: #ea580c !important;
+}
+
+
+/* =========================================
+   WATCHLIST SCROLLBAR
+========================================= */
+
+.watchlist-container::-webkit-scrollbar {
+  width: 5px;
+}
+
+.watchlist-container::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+.watchlist-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+
+/* =========================================
+   HOLDINGS / TABLES
+========================================= */
+
+.holdings-page {
+  width: 100%;
+}
+
+.page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.title {
+  font-size: 23px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+}
+
+.page-subtitle {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 7px;
+}
+
+.order-table {
+  width: 100%;
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.025);
+}
+
+.order-table table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+}
+
+.order-table thead {
+  background: #f8fafc;
+}
+
+.order-table th {
+  padding: 16px 15px;
+  text-align: right;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  border-bottom: 1px solid var(--border);
+}
+
+.order-table th:first-child,
+.order-table td:first-child {
+  text-align: left;
+}
+
+.order-table td {
+  padding: 17px 15px;
+  text-align: right;
+  font-size: 13px;
+  font-weight: 500;
+  color: #475569;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.order-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.order-table tbody tr:hover {
+  background: #f8faff;
+}
+
+.order-table td.profit,
+.profit {
+  color: var(--green);
+}
+
+.order-table td.loss,
+.loss {
+  color: var(--red);
+}
+
+
+/* =========================================
+   SUMMARY PAGE
+========================================= */
+
+.username h6 {
+  font-size: 23px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 25px;
+}
+
+.divider {
+  border: none;
+  height: 1px;
+  background: var(--border);
+  margin: 20px 0;
+}
+
+.section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 22px;
+}
+
+.section > span p {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 22px;
+}
+
+.data {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 55px;
+}
+
+.data .first h3 {
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 8px;
+}
+
+.data .first p,
+.data .second p {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0 0 10px;
+}
+
+.data .first small {
+  font-size: 13px;
+  color: var(--green);
+}
+
+.data .second p span {
+  display: inline;
+  margin-left: 12px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.data hr {
+  height: 65px;
+  border: none;
+  border-left: 1px solid var(--border);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 25px;
+}
+
+.col {
+  flex: 1;
+}
+
+.col h5 {
+  font-size: 23px;
+  color: var(--text);
+  font-weight: 700;
+  margin: 0;
+}
+
+.col p {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+
+/* =========================================
+   BUTTONS / GENERAL
+========================================= */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  padding: 10px 18px;
+  border-radius: 7px;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn-blue {
+  background: var(--primary);
+}
+
+.btn-blue:hover {
+  background: var(--primary-dark);
+}
+
+.btn-green {
+  background: var(--green);
+}
+
+.btn-green:hover {
+  background: #15803d;
+}
+
+.funds {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.funds p {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.up {
+  color: var(--green);
+}
+
+.down {
+  color: var(--red);
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1000px) {
+  .watchlist-container {
+    flex: 0 0 270px;
+    width: 270px;
+  }
+
+  .content {
+    padding: 28px 22px;
+  }
+
+  .indices-container {
+    gap: 15px;
+  }
+}
+
+@media (max-width: 760px) {
+
+  .dashboard-app {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+
+  .topbar-container {
+    height: auto;
+    min-height: 70px;
+    padding: 12px 16px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .indices-container {
+    width: 100%;
+    flex-basis: 100%;
+    justify-content: flex-start;
+    height: auto;
+  }
+
+  .menu-container {
+    width: 100%;
+    flex-basis: 100%;
+    padding: 0;
+  }
+
+  .menu-container img {
+    width: 95px;
+  }
+
+  .menus {
+    gap: 12px;
+  }
+
+  .menus ul {
+    gap: 15px;
+  }
+
+  .profile {
+    padding-left: 10px;
+  }
+
+  .dashboard-container {
+    height: auto;
+    min-height: calc(100vh - 70px);
+    flex-direction: column;
+    overflow: visible;
+  }
+
+  .watchlist-container {
+    width: 100%;
+    flex: none;
+    height: 420px;
+    min-height: 0;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .content {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    padding: 24px 16px;
+  }
+
+  .data {
+    gap: 20px;
+  }
+
+  .row {
+    flex-wrap: wrap;
+  }
+
+  .col {
+    flex-basis: 45%;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .indices-container {
+    gap: 12px;
+  }
+
+  .index,
+  .index-points {
+    font-size: 10px;
+  }
+
+  .menu-container img {
+    width: 80px;
+  }
+
+  .menus ul {
+    gap: 10px;
+  }
+
+  .menu {
+    font-size: 12px;
+  }
+
+  .profile .username {
+    display: none;
+  }
+
+  .content {
+    padding: 20px 12px;
+  }
+
+  .title {
+    font-size: 20px;
+  }
+
+  .section {
+    padding: 17px;
+  }
+
+  .data {
+    flex-wrap: wrap;
+  }
+
+  .data .first h3 {
+    font-size: 24px;
+  }
+
+  .col h5 {
+    font-size: 19px;
+  }
+}
+
+} /* END OF DASHBOARD SCOPE */

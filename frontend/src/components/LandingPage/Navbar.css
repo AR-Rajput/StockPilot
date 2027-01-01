@@ -1,0 +1,129 @@
+
+/* Navbar */
+.stockpilot-navbar {
+  background-color: #ffffff;
+  border-bottom: 1px solid #edf0f5;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+}
+
+/* Brand Logo */
+.stockpilot-brand img {
+  width: 175px;
+  height: auto;
+  transition: transform 0.2s ease;
+}
+
+.stockpilot-brand:hover img {
+  transform: scale(1.02);
+}
+
+/* Navigation Links */
+.stockpilot-navbar .nav-link {
+  position: relative;
+  padding: 10px 16px;
+  color: #475569;
+  font-size: 15px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.stockpilot-navbar .nav-link:hover {
+  color: #2563eb;
+}
+
+/* Active Navigation Link */
+.stockpilot-navbar .nav-link.active-link {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.stockpilot-navbar .nav-link.active-link::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: 16px;
+  right: 16px;
+  height: 2px;
+  border-radius: 5px;
+  background-color: #2563eb;
+}
+
+/* Login Link */
+.stockpilot-login {
+  color: #334155;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.stockpilot-login:hover {
+  color: #2563eb;
+}
+
+/* Get Started Button */
+.stockpilot-register {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 22px;
+  background-color: #2563eb;
+  color: #ffffff;
+  border: 1px solid #2563eb;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.stockpilot-register:hover {
+  background-color: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Mobile Toggle */
+.stockpilot-navbar .navbar-toggler {
+  padding: 7px 10px;
+  border: 1px solid #e2e8f0;
+  box-shadow: none;
+}
+
+.stockpilot-navbar .navbar-toggler:focus {
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* Responsive Navbar */
+@media (max-width: 991.98px) {
+  .stockpilot-navbar .navbar-collapse {
+    padding-top: 15px;
+  }
+
+  .stockpilot-navbar .navbar-nav {
+    align-items: stretch !important;
+  }
+
+  .stockpilot-navbar .nav-link {
+    padding: 10px 12px;
+  }
+
+  .stockpilot-navbar .nav-link.active-link::after {
+    display: none;
+  }
+
+  .stockpilot-nav-actions {
+    padding: 12px 0;
+    align-items: center;
+  }
+
+  .stockpilot-register {
+    padding: 9px 18px;
+  }
+}
+
+@media (max-width: 400px) {
+  .stockpilot-brand img {
+    width: 145px;
+  }
+}

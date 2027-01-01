@@ -1,0 +1,27 @@
+
+/* =========================================
+   STOCKPILOT - APPLICATION GLOBAL STYLES
+========================================= */
+
+/* Document sizing */
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+/* Reset the default browser body margin */
+
+body {
+  margin: 0;
+}
+
+/* Keep box sizing predictable across the application.
+   Bootstrap also uses this box-sizing convention. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
