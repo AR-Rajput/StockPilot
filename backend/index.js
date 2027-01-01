@@ -20,10 +20,10 @@ app.use(cookieParser());
 
 app.use(
   cors({
-    origin: ["http://localhost:5173"],
+    origin: process.env.CLIENT_URL || "http://localhost:5173",
     methods: ["GET", "POST", "PUT", "DELETE"],
     credentials: true,
-  }),
+  })
 );
 
 // Routes
@@ -37,7 +37,7 @@ async function main() {
   await mongoose.connect(url);
   console.log("Connected to Database");
 
-  app.listen(PORT, () => {
+  app.listen(PORT, "0.0.0.0", () => {
     console.log(`Listening to port ${PORT}`);
   });
 }
