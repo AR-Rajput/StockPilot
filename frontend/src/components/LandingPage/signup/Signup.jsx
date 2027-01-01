@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { toast, ToastContainer } from "react-toastify";
+const API_URL = import.meta.env.VITE_API_URL;
 
 function Signup() {
   const navigate = useNavigate();
@@ -39,7 +40,7 @@ function Signup() {
       setLoading(true);
 
       const { data } = await axios.post(
-        "http://localhost:4000/auth/signup",
+        `${API_URL}/auth/signup`,
         {
           name: name.trim(),
           username: username.trim(),
