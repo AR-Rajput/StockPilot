@@ -57,7 +57,7 @@ export default function BuyWindow() {
       setBuying(true);
 
       const response = await axios.post(
-        "http://localhost:4000/newOrder",
+        `${API_URL}/newOrder`,
         {
           name: stock.name,
           qty: Number(qty),
