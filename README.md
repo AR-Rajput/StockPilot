@@ -5,7 +5,7 @@
 StockPilot is a web-based stock portfolio management application that allows users to manage their stock investments through an interactive dashboard. Users can create an account, maintain a watchlist, buy and sell stocks, track their holdings, and monitor their orders.
 
 ## 🌐 Live Demo
-- https://stockpilot-inky-ten.vercel.app/
+ https://stockpilot-inky-ten.vercel.app/
 
 
 ## ✨ Features
