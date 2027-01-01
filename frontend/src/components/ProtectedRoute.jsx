@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Navigate, Outlet } from "react-router-dom";
 import axios from "axios";
+const API_URL = import.meta.env.VITE_API_URL;
 
 export default function ProtectedRoute() {
   const [isAuthenticated, setIsAuthenticated] = useState(null);
@@ -9,7 +10,7 @@ export default function ProtectedRoute() {
     const checkAuthentication = async () => {
       try {
         const response = await axios.get(
-          "http://localhost:4000/auth/me",
+          `${API_URL}/auth/me`,
           {
             withCredentials: true,
           }

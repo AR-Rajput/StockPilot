@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import axios from "axios";
+const API_URL = import.meta.env.VITE_API_URL;
 
 import { Doughnut } from "react-chartjs-2";
 import {
@@ -20,7 +21,7 @@ export default function Summary() {
     const fetchHoldings = async () => {
       try {
         const response = await axios.get(
-          "http://localhost:4000/holdings",
+          `${API_URL}/holdings`,
           {
             withCredentials: true,
           }

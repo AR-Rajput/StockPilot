@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import axios from "axios";
 import { toast } from "react-toastify";
+const API_URL = import.meta.env.VITE_API_URL;
 
 export default function SellWindow() {
   const { stockName, stockQty } = useParams();
@@ -29,7 +30,7 @@ export default function SellWindow() {
       setSelling(true);
 
       const response = await axios.post(
-        "http://localhost:4000/sellStock",
+        `${API_URL}/sellStock`,
         {
           name: stockName,
           qty: sellQty,

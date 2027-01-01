@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
+const API_URL = import.meta.env.VITE_API_URL;
 
 export default function Menu() {
   const [selectedMenu, setSelectedMenu] = useState(0);
@@ -13,7 +14,7 @@ export default function Menu() {
   const handleLogout = async () => {
     try {
       const response = await axios.post(
-        "http://localhost:4000/auth/logout",
+        `${API_URL}/auth/logout`,
         {},
         {
           withCredentials: true,

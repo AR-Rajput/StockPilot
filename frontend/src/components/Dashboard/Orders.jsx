@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+const API_URL = import.meta.env.VITE_API_URL;
 
 export default function Orders() {
   const [allOrders, setAllOrders] = useState([]);
@@ -8,7 +9,7 @@ export default function Orders() {
   useEffect(() => {
     const fetchOrders = async () => {
       try {
-        const response = await axios.get("http://localhost:4000/orders", {
+        const response = await axios.get(`${API_URL}/orders`, {
           withCredentials: true,
         });
 

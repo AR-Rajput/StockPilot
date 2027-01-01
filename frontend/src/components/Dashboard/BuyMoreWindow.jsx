@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import axios from "axios";
 import { toast } from "react-toastify";
+const API_URL = import.meta.env.VITE_API_URL;
 
 export default function BuyMoreWindow() {
   const { stockName, stockQty } = useParams();
@@ -27,7 +28,7 @@ export default function BuyMoreWindow() {
       setBuying(true);
 
       const response = await axios.put(
-        "http://localhost:4000/buyMore",
+        `${API_URL}/buyMore`,
         {
           name: decodeURIComponent(stockName),
           qty: additionalQty,

@@ -1,4 +1,4 @@
-
+const API_URL = import.meta.env.VITE_API_URL;
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
@@ -12,7 +12,7 @@ export default function WatchList() {
   useEffect(() => {
     const fetchWatchlist = async () => {
       try {
-        const response = await axios.get("http://localhost:4000/watchlists");
+        const response = await axios.get(`${API_URL}/watchlists`);
 
         setAllWatchlist(response.data);
       } catch (error) {
