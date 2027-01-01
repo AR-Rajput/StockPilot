@@ -1,41 +1,74 @@
-# StockPilot – Stock Portfolio Management Platform
+# StockPilot 📈
 
-StockPilot is a full-stack stock portfolio management application built using the MERN stack. It provides users with a simple interface to explore stocks, manage their holdings, track portfolio performance, and maintain a history of their stock transactions.
+**A Stock Portfolio Management Application built using the MERN Stack.**
 
-## Features
+StockPilot is a web-based stock portfolio management application that allows users to manage their stock investments through an interactive dashboard. Users can create an account, maintain a watchlist, buy and sell stocks, track their holdings, and monitor their orders.
 
-- **User Authentication:** Secure signup and login using JWT authentication and HTTP-only cookies.
-- **Market Watch:** Browse available stocks and view their displayed prices and price changes.
-- **Stock Watchlist:** Explore and monitor stocks in the watchlist.
-- **Buy Stocks:** Purchase stocks by specifying the desired quantity.
-- **Buy More:** Increase the quantity of an existing stock holding.
-- **Sell Stocks:** Sell a portion or the entire quantity of an existing holding.
-- **Portfolio Management:** View holdings, investment value, current value, and profit or loss.
-- **Order History:** Track BUY and SELL transactions with relevant order details.
-- **Dashboard:** Manage portfolio activities through a centralized dashboard.
+## 🌐 Live Demo
+- https://stockpilot-inky-ten.vercel.app/
 
-## Tech Stack
 
-### Frontend
-- React.js
-- Vite
-- JavaScript
-- Bootstrap
-- React Router DOM
-- Axios
-- React Toastify
-- Chart.js
+## ✨ Features
 
-### Backend
-- Node.js
-- Express.js
-- MongoDB
-- Mongoose
-- JSON Web Token (JWT)
-- Cookie Parser
-- CORS
+### 🔐 Authentication & Authorization
+- User registration and login.
+- JWT-based authentication.
+- Secure authentication using HTTP-only cookies.
+- Protected dashboard routes.
+- User logout functionality.
 
-## Project Structure
+### 📊 Dashboard
+- Interactive portfolio dashboard.
+- Overview of stock holdings and portfolio information.
+- Navigation between different dashboard sections.
+
+### 👁️‍🗨️ Watchlist
+- View available stocks.
+- Monitor stock prices.
+- Initiate buy operations directly from the watchlist.
+
+### 🛒 Buy Stocks
+- Purchase stocks by specifying the quantity.
+- Automatically calculate the total purchase amount.
+- Update user holdings after a successful purchase.
+- Record transactions in the Orders section.
+
+### 📈 Holdings Management
+- View purchased stocks.
+- Track stock quantities and purchase prices.
+- Monitor current stock values and profit/loss.
+
+### 💰 Sell Stocks
+- Sell stocks from existing holdings.
+- Update holdings after a successful sale.
+- Maintain transaction records in the Orders section.
+
+### 📋 Orders
+- View buy and sell transactions.
+- Track order details and transaction history.
+
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| React.js | Frontend UI |
+| Vite | Frontend development and build tool |
+| Bootstrap | Styling and responsive layout |
+| React Router DOM | Client-side routing |
+| Axios | HTTP requests |
+| React Toastify | Notifications |
+| Chart.js | Data visualization |
+| Node.js | Backend runtime |
+| Express.js | Backend framework |
+| MongoDB | Database |
+| Mongoose | MongoDB object modeling |
+| JWT | Authentication |
+| bcrypt | Password hashing |
+| Git & GitHub | Version control |
+| Vercel | Frontend deployment |
+| Render | Backend deployment |
+
+## 📁 Project Structure
 
 ```text
 StockPilot/
@@ -43,8 +76,12 @@ StockPilot/
 ├── frontend/
 │   ├── public/
 │   ├── src/
+│   │   ├── components/
+│   │   ├── LandingPage/
+│   │   ├── ...
+│   ├── index.html
 │   ├── package.json
-│   └── index.html
+│   └── vercel.json
 │
 ├── backend/
 │   ├── controllers/
@@ -52,55 +89,80 @@ StockPilot/
 │   ├── routes/
 │   ├── middleware/
 │   ├── utils/
-│   ├── package.json
-│   └── server.js
+│   ├── index.js
+│   └── package.json
 │
 ├── .gitignore
 └── README.md
 ```
 
-## Installation and Setup
+## ⚙️ Installation and Setup
+
+Follow these steps to run StockPilot locally.
 
 ### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/AR-Rajput/StockPilot.git
+```
+
+Navigate to the project directory:
+
+```bash
 cd StockPilot
 ```
 
-### 2. Backend Setup
+### 2. Setup the Backend
 
-Navigate to the backend directory:
+Navigate to the backend folder:
 
 ```bash
 cd backend
+```
+
+Install the dependencies:
+
+```bash
 npm install
 ```
 
-Create a `.env` file inside the backend directory:
+Create a `.env` file inside the `backend` folder and configure the following variables:
 
 ```env
 PORT=4000
-MONGO_URI=your_mongodb_connection_string
+MONGO_URL=your_mongodb_connection_string
 TOKEN_KEY=your_jwt_secret_key
+CLIENT_URL=http://localhost:5173
+NODE_ENV=development
 ```
 
 Start the backend server:
 
 ```bash
-npm start
+npm run dev
 ```
 
-### 3. Frontend Setup
+The backend will run at:
 
-Open another terminal and navigate to the frontend directory:
+```text
+http://localhost:4000
+```
+
+### 3. Setup the Frontend
+
+Open another terminal and navigate to the frontend folder:
 
 ```bash
-cd frontend
+cd StockPilot/frontend
+```
+
+Install the dependencies:
+
+```bash
 npm install
 ```
 
-Create a `.env` file inside the frontend directory:
+Create a `.env.development` file inside the `frontend` folder:
 
 ```env
 VITE_API_URL=http://localhost:4000
@@ -112,51 +174,65 @@ Start the frontend development server:
 npm run dev
 ```
 
-Open the local URL provided by Vite, usually:
+The frontend will run at:
 
 ```text
 http://localhost:5173
 ```
 
-## Authentication
+### 4. Open the Application
 
-StockPilot uses JWT-based authentication with HTTP-only cookies.
+Visit `http://localhost:5173` in your browser to access StockPilot.
 
-- Users can register and log in.
-- Authentication tokens are stored in HTTP-only cookies.
-- Protected routes restrict access to authenticated users.
-- Users can log out to clear their authentication cookie.
+## 🔑 Environment Variables
 
-## Portfolio and Transaction Management
+The application uses environment variables to configure the backend and frontend.
 
-StockPilot supports the following transaction operations:
+### Backend
 
-| Operation | Description |
+| Variable | Description |
 |---|---|
-| BUY | Purchase a stock and create a holding. |
-| BUY MORE | Increase the quantity of an existing holding. |
-| SELL | Sell a partial or complete holding. |
+| `PORT` | Backend server port |
+| `MONGO_URL` | MongoDB connection string |
+| `TOKEN_KEY` | Secret key used for JWT signing |
+| `CLIENT_URL` | Frontend origin allowed by CORS |
+| `NODE_ENV` | Application environment |
 
-The application maintains transaction records and updates the user's holdings accordingly.
+### Frontend
 
-## Important Note
+| Variable | Description |
+|---|---|
+| `VITE_API_URL` | Backend API base URL |
 
-StockPilot is a portfolio management and stock transaction simulation project. It is intended for educational and demonstration purposes and does not execute real stock-market trades or provide financial advice.
+**Important:** Never commit `.env` files, database credentials, or JWT secrets to GitHub.
 
-## Future Improvements
+## 🚀 Deployment
 
-- Integration with a reliable market-data provider.
-- Enhanced portfolio analytics and visualizations.
-- Improved transaction reporting.
+StockPilot is deployed using the following platforms:
+
+- **Frontend:** Hosted on Vercel.
+- **Backend:** Hosted on Render.
+- **Database:** MongoDB Atlas.
+
+The frontend communicates with the deployed backend through the `VITE_API_URL` environment variable. The backend uses environment variables for database connectivity, authentication, and CORS configuration.
+
+## 🔮 Future Improvements
+
+- Integration with live stock market data.
+- Advanced portfolio analytics.
+- Interactive stock price charts.
+- Improved transaction management.
 - Additional portfolio performance metrics.
-- Deployment and production optimization.
+- Enhanced user experience and dashboard features.
 
-## Author
+## 👨‍💻 Author
 
-**AR-Rajput**
+**Aditya Rajput**
 
-GitHub: https://github.com/AR-Rajput
+- GitHub: [@AR-Rajput](https://github.com/AR-Rajput)
 
 ---
 
-⭐ If you find this project interesting, consider giving the repository a star!
+⭐ If you find this project interesting, consider giving it a star!
+
+**StockPilot — Manage Your Portfolio Smarter.**
